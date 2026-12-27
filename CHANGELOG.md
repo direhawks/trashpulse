@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+Replace ten collection scenes with Morgenruten and seven compact animated themes. Preserve legacy selections and pause hidden animation.
+
 ## 1.2.0
 
 Ten animated collection scenes, separate theme background colour and opacity controls and ThemePulse 1.8.0 support.
