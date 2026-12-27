@@ -13,7 +13,7 @@ with sync_playwright() as p:
       window.card=document.querySelector('trashpulse-card');
       window.editor=document.querySelector('trashpulse-editor');
       const items=['Food','Plastic','Paper','Glass'].map((name,i)=>({name,entity:'sensor.demo_'+i}));
-      window.cfg={items,theme:'Control Room'};
+      window.cfg={items,theme:'Terrarium'};
       window.h={language:'en',config:{time_zone:'Europe/Copenhagen'},states:Object.fromEntries(items.map(({entity},i)=>[entity,{state:['1','2','7','11'][i]}]))};
       card.setConfig(cfg);editor.setConfig(cfg);card.hass=editor.hass=h;
       window.themes=[...editor.shadowRoot.querySelectorAll('optgroup option')].map(e=>e.value);
@@ -29,6 +29,7 @@ with sync_playwright() as p:
           card.setConfig({...cfg,theme});
           const root=card.shadowRoot;
           if(root.querySelectorAll('.live').length!==(themes.indexOf(theme)>=20?2:0))throw Error(theme);
+          if(root.getAnimations().length!==(themes.indexOf(theme)>=20?2:0))throw Error("motion "+theme);
           if(root.querySelector('section').scrollWidth>w)throw Error('overflow '+theme);
          }
         }""",width)
@@ -37,4 +38,6 @@ with sync_playwright() as p:
     page.evaluate("h.states['sensor.demo_0'].state='unavailable';card.hass=h")
     assert page.locator('trashpulse-card b').first.inner_text()=='Unknown'
     assert not errors,errors
+    page.emulate_media(reduced_motion="reduce")
+    assert page.evaluate("card.setConfig({...cfg,theme:themes[20]});card.shadowRoot.getAnimations().length")==0
     browser.close()

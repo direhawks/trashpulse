@@ -1,8 +1,4 @@
-export const themes = [
- 'Lagoon','Porcelain','Eclipse','Ribbon','Pebble','Fjord','Mint','Orbit','Blueprint','Ink',
- 'Control Room','Bakelite','Terminal','Cassette','Walnut','Arcade','Brass','Transit','Radio','Telex',
- 'Bounce','Swing','Beacon','Lid Lift','Roll','Heartbeat','Tilt','Hover','Shake','Squeeze'
-];
+export const themes=["Terrarium", "Paper Peaks", "Moon Pool", "City Grid", "Prism", "Botanical", "Tide Chart", "Nordic Clay", "Signal Ring", "Parcel Lab", "Rail Station", "Arcade Alley", "Enamel Sign", "Vinyl Club", "Polaroid", "Workshop", "Nixie Tube", "Post Office", "Space Age", "Luggage Tag", "Launch Pad", "Curious Fox", "Harbour Crane", "Jack in the Box", "Night Train", "Sorting Robot", "Magic Hat", "Garden Swing", "Deep Dive", "Balloon Ride"];
 
 // Represent local calendar dates as UTC day numbers to avoid DST offsets.
 export function calendarDay(date, timeZone) {

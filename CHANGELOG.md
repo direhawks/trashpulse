@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+Replace all 30 designs with illustrated scenes and add ThemePulse 1.7.0 support. Lid Lift maps to Jack in the Box. Other retired themes default to Terrarium.
+
 ## 1.0.0
 
 First release with 30 themes, a Danish and English visual editor and per-bin collection reminders.
