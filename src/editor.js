@@ -16,6 +16,7 @@ class TrashEditor extends HTMLElement{
  render(){
    if(!this.config||!this.h)return;
    const c={...defaults,...this.config},t=tr(c,this.h),root=this.shadowRoot;
+   if(Object.hasOwn(retiredTrash,c.theme))c.theme=retiredTrash[c.theme];
    if(!themes.includes(c.theme))c.theme=c.theme==='Lid Lift'?'Jack in the Box':themes[0];
    const open=[...root.querySelectorAll('details')].map(e=>e.open);
    root.innerHTML=`<style>
