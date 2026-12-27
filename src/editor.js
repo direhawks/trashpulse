@@ -41,7 +41,7 @@ class TrashEditor extends HTMLElement{
        let parent=e;
        type.forEach((v,j)=>{
          if(key==='theme'&&j%10===0){
-           parent=el('optgroup',e);parent.label=[t('Moderne','Modern'),'Retro',t('Animeret','Animated')][j/10];
+           parent=el('optgroup',e);parent.label=[t('Moderne','Modern'),'Retro',t('Animeret','Animated'),t('Tømning','Collection')][j/10];
          }
          el('option',parent,Array.isArray(v)?v[1]:v).value=Array.isArray(v)?v[0]:v;
        });
@@ -70,10 +70,13 @@ class TrashEditor extends HTMLElement{
      ['gap','Afstand','Gap',40],['icon_gap','Ikonafstand','Icon gap',32],['radius','Afrunding','Radius',60]
    ])field(k,t(da,en),max);
    group(t('Farver og synlighed','Colours and visibility'));
+   field('theme_color',t('Temabaggrund','Theme background'),'color');
+   field('theme_opacity',t('Temaopacitet','Theme opacity'),100);
+   button(t('Gendan temabaggrund','Restore theme background'),()=>{delete this.config.theme_color;delete this.config.theme_opacity});
    field('background_color',t('Baggrund','Background'),'color');
    field('background_opacity',t('Opacitet','Opacity'),100);
    field('text_color',t('Tekst','Text'),'color');
-   button(t('Nulstil farver','Reset colours'),()=>{for(const k of ['background_color','text_color','background_opacity'])delete this.config[k]});
+   button(t('Nulstil farver','Reset colours'),()=>{for(const k of ['theme_color','theme_opacity','background_color','text_color','background_opacity'])delete this.config[k]});
    ['border','icon','name','primary','secondary','light'].forEach((v,j)=>field('show_'+v,t(['Kant','Ikon','Navn','Dage','Dato','Statuslys'][j],['Border','Icon','Name','Days','Date','Light'][j]),'checkbox'));
    const list=this.config.items??=[];
    list.forEach((item,i)=>{
