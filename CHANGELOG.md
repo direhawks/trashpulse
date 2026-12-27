@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+Expose current designs and renamed selections to ThemePulse automatically.
+
 ## 1.3.0
 
 Replace ten collection scenes with Morgenruten and seven compact animated themes. Preserve legacy selections and pause hidden animation.

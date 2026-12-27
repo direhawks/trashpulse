@@ -93,6 +93,8 @@ function icon(item,index,theme,d){
  return node;
 }
 class TrashPulse extends HTMLElement{
+ static get themeNames(){return [...themes]}
+ static resolveTheme(name){return Object.hasOwn(retiredTrash,name)?retiredTrash[name]:name}
  static getConfigElement(){return document.createElement('trashpulse-editor')}
  static getStubConfig(){return {theme:'Terrarium',animation_days:2,items:[{entity:''}]}}
  constructor(){
