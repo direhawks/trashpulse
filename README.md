@@ -26,3 +26,4 @@ ThemePulse 1.7.0 adds profile design selection and shared frame pacing. Clear an
 **Collection scenes** use built-in artwork and animate only during the reminder window. Use ThemePulse 1.9.0 for all 38 designs. Set `theme_color` (hex) and `theme_opacity` (0–100) for the tiles independently of the card background. Restore the theme background to follow the selected design.
 
 **Morgenruten** shows the next collection across the card. For **Fraktionsbåndet**, **Varevognen** and **Tipladet**, set each bin’s Symbol to match its contents. Auto uses the order Food, Plastic, Paper, Glass.
+ThemePulse 1.9.1 discovers the design list automatically from TrashPulse 1.3.1 onwards.
