@@ -166,7 +166,7 @@ class TrashPulse extends HTMLElement{
        b.append(el);
      }
      if(theme>30&&c.show_icon){
-       b.innerHTML=compact(theme-31,type,accent,c.show_name?name:'',c.show_primary?primary:'',c.show_secondary?date:'',valid?d:null,da,c.show_light,led);
+       b.innerHTML=compact(theme-31,type,accent,c.show_name?name:'',c.show_primary?primary:'',c.show_secondary?date:'',valid?d:null,da,c.show_light,led,active,i);
      }else{
      if(c.show_light)b.append(document.createElement('em'));
      if(c.show_icon)b.append(icon(item,i,theme,d));
