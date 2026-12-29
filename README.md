@@ -27,3 +27,5 @@ ThemePulse 1.7.0 adds profile design selection and shared frame pacing. Clear an
 
 **Morgenruten** shows the next collection across the card. For **Fraktionsbåndet**, **Varevognen** and **Tipladet**, set each bin’s Symbol to match its contents. Auto uses the order Food, Plastic, Paper, Glass.
 ThemePulse 1.9.1 discovers the design list automatically from TrashPulse 1.3.1 onwards.
+
+**Varevognen** switches on the amber roof beacon from the configured reminder day through collection day. No additional settings are needed.

@@ -63,7 +63,25 @@ with sync_playwright() as p:
     page.wait_for_function("card.hasAttribute('paused') && card.shadowRoot.getAnimations().every(a=>a.playState==='paused')",timeout=5000)
     page.evaluate("card.style.transform=''")
     page.wait_for_function("!card.hasAttribute('paused')",timeout=5000)
+    page.evaluate("""()=>{
+      const root=card.shadowRoot;
+      card.setConfig({...cfg,theme:'Varevognen',animation_days:2,show_light:false});
+      for(const [i,state] of ['3','2','0','unavailable'].entries()) h.states[cfg.items[i].entity].state=state;
+      card.hass=h;
+      const lights=[...root.querySelectorAll('button')].map(b=>!!b.querySelector('.reflector'));
+      if(String(lights)!=='false,true,true,false')throw Error('beacon threshold');
+      if(root.querySelectorAll('radialGradient').length!==2)throw Error('idle graphics');
+      const moving=root.getAnimations();
+      if(moving.length!==6)throw Error('expected two active trucks');
+      for(let i=0;i<100;i++)card.hass={...h};
+      if(!root.getAnimations().includes(moving[0]))throw Error('restarted animation');
+      card.style.transform='translateY(2000px)';
+    }""")
+    page.wait_for_function("card.hasAttribute('paused') && card.shadowRoot.getAnimations().every(a=>a.playState==='paused')",timeout=5000)
+    page.evaluate("card.style.transform=''")
+    page.wait_for_function("card.shadowRoot.getAnimations().length===6 && card.shadowRoot.getAnimations().every(a=>a.playState==='running')",timeout=5000)
     assert not errors,errors
     page.emulate_media(reduced_motion="reduce")
+    assert page.evaluate("card.shadowRoot.getAnimations().length")==0
     assert page.evaluate("card.setConfig({...cfg,theme:themes[30]});card.shadowRoot.getAnimations().length")==0
     browser.close()

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+Varevognen now activates an amber rotating roof beacon only while the matching bin is due. Hidden cards pause and reduced motion keeps the light steady.
+
 ## 1.3.1
 
 Expose current designs and renamed selections to ThemePulse automatically.
