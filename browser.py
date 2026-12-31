@@ -14,7 +14,7 @@ with sync_playwright() as p:
       window.editor=document.querySelector('trashpulse-editor');
       const items=['Food','Plastic','Paper','Glass'].map((name,i)=>({name,entity:'sensor.demo_'+i}));
       window.cfg={items,theme:'Fraktionsbåndet'};
-      window.h={language:'en',config:{time_zone:'Europe/Copenhagen'},states:Object.fromEntries(items.map(({entity},i)=>[entity,{state:['1','2','7','11'][i]}]))};
+      window.h={language:'en',config:{time_zone:'Europe/Copenhagen'},states:Object.fromEntries(items.map(({entity},i)=>[entity,{state:['1.0','2.0','7','11'][i]}]))};
       card.setConfig(cfg);editor.setConfig(cfg);card.hass=editor.hass=h;
       window.themes=[...editor.shadowRoot.querySelectorAll('optgroup option')].map(e=>e.value);
       editor.addEventListener('config-changed',e=>card.setConfig(e.detail.config));

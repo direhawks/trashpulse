@@ -12,6 +12,10 @@ export function days(value,today,zone) {
  if (/^(unknown|unavailable|none|)$/.test(s)) return null;
  if (/^\d{4}-\d\d-\d\dt.*(z|[+-]\d\d:?\d\d)$/.test(s) && Number.isFinite(Date.parse(s)))
    return calendarDay(new Date(s),zone)-today;
+ // Home Assistant serializes whole-day counts as decimal strings too.
+ // Only match a complete count so "2.01" still denotes a calendar date.
+ const count=s.match(/^(?:om |in )?(-?\d{1,4})(?:\.0+)?(?:\s*(?:dage?|days?))?$/);
+ if(count)return Number(count[1]);
  const iso=s.match(/\b(\d{4})-(\d{2})-(\d{2})/);
  const local=s.match(/\b(\d{1,2})[./-](\d{1,2})(?:[./-](\d{4}|\d{2}))?(?!\d)/);
  let y,m,d;
