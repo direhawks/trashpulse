@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3
+
+Read whole-day sensor values such as `0.0` and `2.0` as day counts while keeping local calendar dates intact.
+
 ## 1.3.2
 
 Varevognen now activates an amber rotating roof beacon only while the matching bin is due. Hidden cards pause and reduced motion keeps the light steady.
